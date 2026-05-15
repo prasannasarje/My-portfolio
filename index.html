@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ===== META TAGS ===== -->
+  <!-- These help browsers and search engines understand the page -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Prasanna's personal portfolio – B.Tech ENTC Engineer at MIT Academy of Engineering." />
+  <title>Prasanna | Portfolio</title>
+
+  <!-- ===== GOOGLE FONTS ===== -->
+  <!-- Importing the 'Inter' font for a clean, modern look -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- ===== STYLESHEET ===== -->
+  <!-- The CSS file is linked in the <head> so the page loads its styles BEFORE showing content -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       NAVBAR – Sticky navigation bar that stays at the top while scrolling
+  ====================================================================== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <!-- Brand / Logo text -->
+      <a href="#home" class="nav-brand">Prasanna</a>
+
+      <!-- Hamburger button for mobile screens -->
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Navigation links -->
+      <!-- Each href="#section-id" uses the JS smooth-scroll to glide to that section -->
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home"       class="nav-link active">Home</a></li>
+        <li><a href="#projects"   class="nav-link">Projects</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#skills"     class="nav-link">Skills</a></li>
+        <li><a href="#contact"    class="nav-link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- =====================================================================
+       HERO SECTION – First thing the visitor sees (full-screen welcome)
+  ====================================================================== -->
+  <section class="hero" id="home">
+    <!-- Decorative blurred circles in the background -->
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+
+    <div class="hero-content">
+      <!-- Greeting badge -->
+      <span class="hero-badge">👋 Welcome to my portfolio</span>
+
+      <!-- Main heading -->
+      <h1 class="hero-title">Hi, I'm <span class="accent">Prasanna</span></h1>
+
+      <!-- Subtitle / role description -->
+      <p class="hero-subtitle">
+        B.Tech ENTC Engineer at<br />
+        <strong>MIT Academy of Engineering</strong>
+      </p>
+
+      <!-- Short description -->
+      <p class="hero-desc">
+        Passionate about electronics, embedded systems, and building smart solutions
+        that bridge the physical and digital worlds.
+      </p>
+
+      <!-- Call-to-action buttons -->
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#contact"  class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- =====================================================================
+       PROJECTS SECTION – Two-column grid of project cards
+  ====================================================================== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <!-- Section heading -->
+      <div class="section-header">
+        <h2 class="section-title">Projects</h2>
+        <p class="section-subtitle">A showcase of my hands-on engineering work</p>
+      </div>
+
+      <!-- Two-column project grid -->
+      <!-- Each article is a self-contained "project card" -->
+      <div class="projects-grid">
+
+        <!-- ── Project 1 ── -->
+        <article class="project-card glass-card">
+          <!-- Icon / emoji representing the project theme -->
+          <div class="project-icon">🚦</div>
+          <h3 class="project-title">Automatic Traffic Light System</h3>
+          <p class="project-desc">
+            Designed and implemented an intelligent traffic management system using
+            microcontrollers. The system dynamically adjusts signal timings based on
+            real-time vehicle density, reducing congestion and wait times.
+          </p>
+          <!-- Technology tags -->
+          <div class="project-tags">
+            <span class="tag">Embedded C</span>
+            <span class="tag">Arduino</span>
+            <span class="tag">Sensors</span>
+            <span class="tag">IoT</span>
+          </div>
+        </article>
+
+        <!-- ── Project 2 ── -->
+        <article class="project-card glass-card">
+          <div class="project-icon">🔥</div>
+          <h3 class="project-title">Fire Fighting System</h3>
+          <p class="project-desc">
+            Built an autonomous fire-detection and suppression robot capable of
+            navigating environments, detecting heat/flame signatures using sensors,
+            and activating a water pump to extinguish fires without human intervention.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Robotics</span>
+            <span class="tag">C++</span>
+            <span class="tag">Flame Sensors</span>
+            <span class="tag">PWM</span>
+          </div>
+        </article>
+
+      </div><!-- /projects-grid -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       EXPERIENCE SECTION – Academic achievements displayed as a centered list
+  ====================================================================== -->
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Experience & Achievements</h2>
+        <p class="section-subtitle">Academic milestones and performance highlights</p>
+      </div>
+
+      <!-- Centered list of achievement cards -->
+      <div class="experience-list">
+
+        <!-- Each achievement-item is one row in the centered list -->
+        <div class="achievement-item glass-card">
+          <div class="achievement-icon">🎓</div>
+          <div class="achievement-info">
+            <h3>B.Tech – Electronics & Telecommunication</h3>
+            <p>MIT Academy of Engineering, Pune</p>
+          </div>
+          <div class="achievement-score">In Progress</div>
+        </div>
+
+        <div class="achievement-item glass-card">
+          <div class="achievement-icon">📊</div>
+          <div class="achievement-info">
+            <h3>Current CGPA</h3>
+            <p>Overall academic performance</p>
+          </div>
+          <div class="achievement-score">8.2 / 10</div>
+        </div>
+
+        <div class="achievement-item glass-card">
+          <div class="achievement-icon">📝</div>
+          <div class="achievement-info">
+            <h3>MHT-CET Percentile</h3>
+            <p>Maharashtra Common Entrance Test</p>
+          </div>
+          <div class="achievement-score">92.4%ile</div>
+        </div>
+
+        <div class="achievement-item glass-card">
+          <div class="achievement-icon">✏️</div>
+          <div class="achievement-info">
+            <h3>HSC (12th Grade)</h3>
+            <p>Maharashtra State Board – Science</p>
+          </div>
+          <div class="achievement-score">85%</div>
+        </div>
+
+        <div class="achievement-item glass-card">
+          <div class="achievement-icon">📚</div>
+          <div class="achievement-info">
+            <h3>SSC (10th Grade)</h3>
+            <p>Maharashtra State Board</p>
+          </div>
+          <div class="achievement-score">91%</div>
+        </div>
+
+      </div><!-- /experience-list -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SKILLS SECTION – Horizontal pill-shaped tags for each skill
+  ====================================================================== -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Skills</h2>
+        <p class="section-subtitle">Technologies and languages I work with</p>
+      </div>
+
+      <!-- Skills are grouped by category -->
+      <div class="skills-container glass-card">
+
+        <!-- ── Programming Languages ── -->
+        <div class="skill-group">
+          <h3 class="skill-group-title">Programming Languages</h3>
+          <div class="skills-pills">
+            <span class="pill">C</span>
+            <span class="pill">C++</span>
+            <span class="pill">Python</span>
+            <span class="pill">Embedded C</span>
+          </div>
+        </div>
+
+        <!-- ── Tools & Platforms ── -->
+        <div class="skill-group">
+          <h3 class="skill-group-title">Tools & Platforms</h3>
+          <div class="skills-pills">
+            <span class="pill">Arduino</span>
+            <span class="pill">Git & GitHub</span>
+            <span class="pill">VS Code</span>
+            <span class="pill">Keil µVision</span>
+            <span class="pill">Proteus</span>
+          </div>
+        </div>
+
+        <!-- ── Languages ── -->
+        <div class="skill-group">
+          <h3 class="skill-group-title">Languages</h3>
+          <div class="skills-pills">
+            <span class="pill pill-lang">English</span>
+            <span class="pill pill-lang">Hindi</span>
+            <span class="pill pill-lang">Marathi</span>
+            <span class="pill pill-lang">Japanese</span>
+          </div>
+        </div>
+
+        <!-- ── Core Concepts ── -->
+        <div class="skill-group">
+          <h3 class="skill-group-title">Core Concepts</h3>
+          <div class="skills-pills">
+            <span class="pill">Digital Electronics</span>
+            <span class="pill">Microcontrollers</span>
+            <span class="pill">Signal Processing</span>
+            <span class="pill">IoT</span>
+            <span class="pill">Communication Systems</span>
+          </div>
+        </div>
+
+      </div><!-- /skills-container -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CONTACT SECTION – Card with email, phone, and LinkedIn
+  ====================================================================== -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">Feel free to reach out – I'd love to connect!</p>
+      </div>
+
+      <!-- Single centered contact card -->
+      <div class="contact-card glass-card">
+
+        <!-- ── Email ── -->
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <div class="contact-info">
+            <span class="contact-label">Email</span>
+            <!-- mailto: link opens the user's email client -->
+            <a href="mailto:prasanna@example.com" class="contact-value">prasanna@example.com</a>
+          </div>
+        </div>
+
+        <div class="contact-divider"></div>
+
+        <!-- ── Phone ── -->
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div class="contact-info">
+            <span class="contact-label">Phone</span>
+            <!-- tel: link opens the dialer on mobile devices -->
+            <a href="tel:+919999999999" class="contact-value">+91 87675 82426</a>
+          </div>
+        </div>
+
+        <div class="contact-divider"></div>
+
+        <!-- ── LinkedIn ── -->
+        <div class="contact-item">
+          <div class="contact-icon">💼</div>
+          <div class="contact-info">
+            <span class="contact-label">LinkedIn</span>
+            <!-- Opens LinkedIn profile in a new tab -->
+            <a href="https://linkedin.com/in/prasanna" target="_blank" rel="noopener noreferrer" class="contact-value">
+              linkedin.com/in/prasanna
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /contact-card -->
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER – Simple copyright row at the bottom
+  ====================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Prasanna · Built with HTML, CSS & JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       JAVASCRIPT – Linked at the BOTTOM of <body> so that the HTML
+       (skeleton) and CSS (styles) load FIRST before the scripts run.
+  ====================================================================== -->
+  <script src="script.js"></script>
+
+</body>
+</html>

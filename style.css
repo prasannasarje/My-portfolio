@@ -1,0 +1,666 @@
+/* =======================================================================
+   STYLE.CSS – All the visual styling for Prasanna's Portfolio Website
+   
+   HOW TO EXPLAIN TO YOUR TEACHER:
+   - CSS is the "skin" of the website – it controls colours, spacing, fonts.
+   - We use CSS Variables (--variable-name) so we can change the theme
+     colour in ONE place and it updates everywhere automatically.
+   - Flexbox (display: flex) is used throughout to align and centre items.
+   - Glass-card effect uses: semi-transparent background + blur + border + shadow.
+   ======================================================================= */
+
+
+/* ── 1. CSS VARIABLES (Custom Properties) ──────────────────────────────
+   Define our colour palette and spacing in one place.
+   To change the accent colour sitewide, just update --accent here!        */
+:root {
+  --accent:       #3b82f6;        /* Main blue accent colour               */
+  --accent-light: #93c5fd;        /* Lighter blue (used in glows)          */
+  --accent-dark:  #1d4ed8;        /* Darker blue for hover states          */
+  --white:        #ffffff;
+  --bg:           #f0f6ff;        /* Very light blue-tinted background     */
+  --bg-alt:       #e8f0fe;        /* Slightly darker for alternating secs  */
+  --text:         #1e293b;        /* Dark navy for main text               */
+  --text-muted:   #64748b;        /* Grey for secondary text               */
+  --card-bg:      rgba(255, 255, 255, 0.70); /* Semi-transparent card bg   */
+  --border:       rgba(147, 197, 253, 0.40); /* Light blue border          */
+  --shadow:       0 4px 24px rgba(59, 130, 246, 0.10); /* Soft blue shadow */
+  --glow:         0 0 20px rgba(59, 130, 246, 0.18);   /* Blue outer glow  */
+  --radius:       16px;           /* Rounded corners for cards             */
+  --transition:   0.3s ease;      /* Smooth transition speed               */
+}
+
+/* ── 2. RESET & BASE STYLES ─────────────────────────────────────────────
+   Remove browser default margins/paddings and set global defaults.        */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* padding doesn't increase element size         */
+}
+
+html {
+  scroll-behavior: smooth; /* Enables smooth scrolling for anchor links    */
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Inter', sans-serif; /* Google Fonts – clean modern typeface */
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Remove underline from all links by default */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Remove bullet points from all lists */
+ul { list-style: none; }
+
+/* ── 3. REUSABLE UTILITY CLASSES ────────────────────────────────────────*/
+
+/* Container: centres content and limits its max width */
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto; /* auto left+right margin = centred */
+}
+
+/* Glass Card – the signature glassmorphism effect
+   HOW IT WORKS:
+     background   → semi-transparent white
+     backdrop-filter → blurs everything BEHIND the card (the blur glass effect)
+     border       → thin light-blue border for depth
+     box-shadow   → soft shadow below + outer glow                         */
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), var(--glow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Lift the card slightly on hover for interactivity */
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(59, 130, 246, 0.18), 0 0 32px rgba(59, 130, 246, 0.24);
+}
+
+/* ── 4. SECTION LAYOUT ──────────────────────────────────────────────────
+   Shared styles for every major content section                           */
+.section {
+  padding: 80px 0;
+}
+
+/* Alternating background for visual separation */
+.section-alt {
+  background-color: var(--bg-alt);
+}
+
+/* Section heading block – centred above the content */
+.section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+  position: relative;
+  display: inline-block;
+}
+
+/* Decorative underline under each section title */
+.section-title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: var(--accent);
+  border-radius: 2px;
+  margin: 10px auto 0;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  font-size: 1rem;
+  margin-top: 8px;
+}
+
+/* ── 5. BUTTONS ─────────────────────────────────────────────────────────*/
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 50px;        /* Fully rounded pill shape                  */
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 2px solid transparent;
+}
+
+/* Filled blue button */
+.btn-primary {
+  background: var(--accent);
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.35);
+}
+.btn-primary:hover {
+  background: var(--accent-dark);
+  box-shadow: 0 6px 24px rgba(59, 130, 246, 0.50);
+  transform: translateY(-2px);
+}
+
+/* Outlined / ghost button */
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.btn-outline:hover {
+  background: var(--accent);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ── 6. NAVBAR ──────────────────────────────────────────────────────────
+   Sticky navigation – stays visible as you scroll down.
+   position: sticky; top: 0; keeps it pinned to the top of the viewport.  */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;             /* Ensure navbar is above all other content   */
+  background: rgba(240, 246, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 2px 12px rgba(59, 130, 246, 0.08);
+  transition: box-shadow var(--transition);
+}
+
+/* Scrolled state – added by JS when page scrolls */
+.navbar.scrolled {
+  box-shadow: 0 4px 24px rgba(59, 130, 246, 0.15);
+}
+
+/* Flexbox row: brand on the left, links on the right */
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 5%;
+  height: 64px;
+}
+
+/* Logo / brand name */
+.nav-brand {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+/* Navigation links in a horizontal row */
+.nav-links {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  transition: color var(--transition);
+  position: relative;
+  padding-bottom: 2px;
+}
+
+/* Animated underline that grows on hover */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 1px;
+  transition: width var(--transition);
+}
+.nav-link:hover,
+.nav-link.active {
+  color: var(--accent);
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* Hamburger toggle button (hidden on desktop, shown on mobile) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+.nav-toggle span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  background: var(--text);
+  border-radius: 2px;
+  transition: all var(--transition);
+}
+
+/* ── 7. HERO SECTION ────────────────────────────────────────────────────
+   Full-height welcome screen                                              */
+.hero {
+  min-height: calc(100vh - 64px); /* Full viewport minus navbar height     */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 60px 5%;
+  gap: 48px;
+}
+
+/* Decorative blurred blobs in the background */
+.hero-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.45;
+  pointer-events: none; /* Blobs don't intercept mouse events              */
+}
+.blob-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-light);
+  top: -100px;
+  right: -100px;
+}
+.blob-2 {
+  width: 300px;
+  height: 300px;
+  background: #bfdbfe;
+  bottom: -80px;
+  left: -80px;
+}
+
+/* Hero text content – centred column layout */
+.hero-content {
+  max-width: 560px;
+  z-index: 1;
+}
+
+/* Small badge label above the title */
+.hero-badge {
+  display: inline-block;
+  background: rgba(59, 130, 246, 0.12);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.5rem); /* Fluid font size               */
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+/* Highlight the name with the accent colour */
+.accent {
+  color: var(--accent);
+}
+
+.hero-subtitle {
+  font-size: 1.15rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.hero-subtitle strong {
+  color: var(--text);
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 32px;
+  line-height: 1.7;
+}
+
+/* Side-by-side buttons */
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+
+/* ── 8. PROJECTS SECTION ────────────────────────────────────────────────
+   Two-column grid of project cards                                        */
+.projects-grid {
+  display: grid;
+  /* auto-fill columns, each at least 280px wide – responsive by default! */
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.project-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.project-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.project-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+  flex: 1; /* Push tags to the bottom */
+}
+
+/* Wrapping row of technology tags */
+.project-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  display: inline-block;
+  background: rgba(59, 130, 246, 0.10);
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 50px;
+  border: 1px solid rgba(59, 130, 246, 0.20);
+}
+
+/* ── 9. EXPERIENCE SECTION ──────────────────────────────────────────────
+   Centred vertical list of achievement items                              */
+.experience-list {
+  display: flex;
+  flex-direction: column; /* Stack items vertically                        */
+  gap: 16px;
+  max-width: 720px;
+  margin: 0 auto;         /* Centre the list horizontally                  */
+}
+
+/* Each achievement row: icon + info + score using Flexbox                 */
+.achievement-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+}
+
+.achievement-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+/* Info block takes up all remaining space (flex: 1) */
+.achievement-info {
+  flex: 1;
+}
+.achievement-info h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.achievement-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Score badge – pushed to the far right */
+.achievement-score {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+  background: rgba(59, 130, 246, 0.10);
+  padding: 6px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(59, 130, 246, 0.20);
+}
+
+/* ── 10. SKILLS SECTION ─────────────────────────────────────────────────
+   Pill-shaped tags for each skill, grouped by category                    */
+.skills-container {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.skill-group-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+/* Wrapping row of pill tags */
+.skills-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Default skill pill */
+.pill {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 50px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  background: rgba(59, 130, 246, 0.10);
+  color: var(--accent-dark);
+  border: 1px solid rgba(59, 130, 246, 0.22);
+  transition: all var(--transition);
+  cursor: default;
+}
+.pill:hover {
+  background: var(--accent);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.30);
+}
+
+/* Language pills have a slightly different tint */
+.pill-lang {
+  background: rgba(139, 92, 246, 0.10);
+  color: #7c3aed;
+  border-color: rgba(139, 92, 246, 0.22);
+}
+.pill-lang:hover {
+  background: #7c3aed;
+  color: white;
+}
+
+/* ── 11. CONTACT SECTION ────────────────────────────────────────────────
+   A single centred card with contact info rows                            */
+.contact-card {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Each row: icon + label + value using Flexbox */
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.contact-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  width: 44px;
+  text-align: center;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.contact-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--accent);
+  transition: color var(--transition);
+}
+.contact-value:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
+}
+
+/* Thin divider line between contact rows */
+.contact-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0 -8px;
+}
+
+/* ── 12. FOOTER ─────────────────────────────────────────────────────────*/
+.footer {
+  background: var(--text);
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  padding: 28px 0;
+  font-size: 0.85rem;
+}
+
+/* ── 13. SCROLL REVEAL ANIMATION ────────────────────────────────────────
+   Elements start invisible (opacity: 0, shifted down 24px).
+   JS adds the class 'visible' when the element enters the viewport,
+   triggering the fade-up transition.                                       */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── 14. RESPONSIVE / MEDIA QUERIES ─────────────────────────────────────
+   These rules change the layout for screens narrower than 768px (tablets
+   and phones). This is what makes the site "responsive".                  */
+@media (max-width: 768px) {
+
+  /* Show hamburger toggle; hide horizontal links */
+  .nav-toggle {
+    display: flex;
+  }
+
+  /* Stack nav links vertically, hidden by default on mobile */
+  .nav-links {
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    background: rgba(240, 246, 255, 0.98);
+    backdrop-filter: blur(16px);
+    flex-direction: column;
+    gap: 0;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.10);
+    /* Hidden off-screen */
+    transform: translateY(-20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all var(--transition);
+  }
+
+  /* When JS adds .open class, show the mobile menu */
+  .nav-links.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .nav-link {
+    padding: 14px 5%;
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  /* Stack hero vertically on small screens */
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 40px;
+  }  .hero-buttons {
+    justify-content: center;
+  }
+
+  /* Achievement items become column on small screens */
+  .achievement-item {
+    flex-wrap: wrap;
+  }
+
+  /* Skills container full-width */
+  .skills-container {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .section { padding: 60px 0; }
+  .hero-title { font-size: 2rem; }
+  .contact-card { padding: 24px; }
+}
